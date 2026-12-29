@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1f4f23">
 <title>Suryaghar Maintenance</title>
 <link rel="manifest" href="manifest.json">
@@ -17,8 +17,8 @@
 /* Opening page only. The screens come from the company's own script; no company data is kept here. */
 (function () {
   if (window.top !== window.self) { document.body.textContent = ''; return; }
-  var API = 'https://script.google.com/macros/s/AKfycbxUENUoqKvaw0AOcjUQsdwYn5p75cTSzC57P43U-gBQt3lRCxOkFDy6BWlH68PiI3Ia/exec';
-  var EXTRA = '<title>Suryaghar Maintenance</title><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1f4f23"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">';
+  var API = 'https://script.google.com/macros/s/AKfycbzndidFRL9TbvCg44bJrhXC8MwwIIrKGJO7tVSDoZ7t2rzB1mJtB8bvtCfh1kuvcE54/exec';
+  var EXTRA = '<title>Suryaghar Maintenance</title><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#1f4f23"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">';
   var shown = false;
   window.SG_API = API;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
