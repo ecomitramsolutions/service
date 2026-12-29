@@ -34,7 +34,14 @@
       return caches.open('sgmt-shell').then(function (c) { return c.put('/shell', new Response(j.html)); }).catch(function () {}).then(function () { return j.html; });
     });
   }
+  /* Signed in on this phone: ask for the person's own data together with the screens. The app takes it from here once; nothing is stored. */
+  function early() {
+    var k = null; try { k = localStorage.getItem('sgmt_token'); } catch (e) {}
+    if (!k) return;
+    window.SG_BOOT = { k: k, p: fetch(API, { method: 'POST', body: JSON.stringify({ action: 'api', fn: 'bootstrap', args: [k] }) }).then(function (r) { return r.json(); }).then(function (j) { return { j: j, at: Date.now() }; }).catch(function () { return null; }) };
+  }
   function start() {
+    early();
     saved().then(function (old) {
       if (old) setTimeout(function () { show(old); }, navigator.onLine ? 4000 : 0); // slow or no network: open the saved screens
       return fresh().then(show, function () {
