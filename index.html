@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1f4f23">
+<title>Suryaghar Maintenance</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Roboto,Arial,sans-serif;background:#1f4f23;color:#fff}button{margin-top:16px;padding:12px 26px;border:0;border-radius:10px;background:#fff;color:#1f4f23;font-size:16px;font-weight:700}small{display:block;margin-top:6px;color:#a5d6a7}</style>
+</head>
+<body>
+<div id="m"><b>Suryaghar Maintenance</b><small>Opening…</small></div>
+<script>
+/* Opening page only. The screens come from the company's own script; no company data is kept here. */
+(function () {
+  if (window.top !== window.self) { document.body.textContent = ''; return; }
+  var API = 'https://script.google.com/macros/s/AKfycbxUENUoqKvaw0AOcjUQsdwYn5p75cTSzC57P43U-gBQt3lRCxOkFDy6BWlH68PiI3Ia/exec';
+  var EXTRA = '<title>Suryaghar Maintenance</title><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1f4f23"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">';
+  var shown = false;
+  window.SG_API = API;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  function show(html) {
+    if (shown) return; shown = true;
+    html = html.replace('<head>', function () { return '<head>' + EXTRA; });
+    document.open(); document.write(html); document.close();
+  }
+  function saved() { return caches.open('sgmt-shell').then(function (c) { return c.match('/shell'); }).then(function (r) { return r ? r.text() : ''; }).catch(function () { return ''; }); }
+  function fresh() {
+    return fetch(API, { method: 'POST', body: '{"action":"shell"}' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok || !/<\/html>\s*$/.test(j.html)) throw new Error('bad');
+      return caches.open('sgmt-shell').then(function (c) { return c.put('/shell', new Response(j.html)); }).catch(function () {}).then(function () { return j.html; });
+    });
+  }
+  function start() {
+    saved().then(function (old) {
+      if (old) setTimeout(function () { show(old); }, navigator.onLine ? 4000 : 0); // slow or no network: open the saved screens
+      return fresh().then(show, function () {
+        if (old) return show(old);
+        document.getElementById('m').innerHTML = '<b>No network</b><small>Please check the internet and try again.</small><button id="r">Try again</button>';
+        document.getElementById('r').onclick = function () { location.reload(); };
+      });
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>
